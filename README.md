@@ -1,5 +1,7 @@
 # AI Support Automation System
 
+[![CI](https://github.com/huss-huss/ai-support-automation-system/actions/workflows/ci.yml/badge.svg)](https://github.com/huss-huss/ai-support-automation-system/actions/workflows/ci.yml)
+
 A backend service that takes in customer support tickets, uses an LLM to classify them (priority, category, sentiment, whether a human is needed), routes each one to a team with an SLA, and drafts a reply for an agent to review. It's built with FastAPI, PostgreSQL, Celery/Redis, and pluggable LLM providers: OpenAI, Anthropic, or an offline fake.
 
 The interesting part is what happens around the LLM calls: they fail, they're slow, they cost money, and you have to check what they return. So the pipeline is idempotent and safe to retry, every call records tokens and estimated cost, the output schema is strict and validated, and there's a labeled eval set so triage quality is measured instead of assumed.
